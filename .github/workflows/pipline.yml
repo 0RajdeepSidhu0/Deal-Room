@@ -1,0 +1,35 @@
+name: learn-github-actions
+run-name: ${{ github.actor }} is learning Github Actions
+on: 
+    pull_request:
+        branches: [main, development]
+    push:
+        branches:
+            - main
+            - development
+
+
+jobs:
+    build:
+        runs-on: ubuntu-26.04
+        steps:
+          - name: making a copy
+            uses: actions/checkout@v7 # i don't know what this does
+          - name: List all files recursively
+            run: find . -type f
+          - run: tree L -4
+    
+    test:
+      runs-on: ubuntu-26.04
+      permissions:
+        contents: read
+      timeout-minutes: 15
+      steps:
+        - name: testing the application
+          uses: actions/checkout@v4
+        - uses: actions/setup-node@v4
+          with:
+            node-version: "26.15.01"
+            cache: "npm"
+        - run: npm ci
+        - run: npm test
